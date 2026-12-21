@@ -17,6 +17,13 @@
   `If-None-Match` on its next wake; when the image is the same, the
   integration answers `304 Not Modified` without a body and the frame keeps
   the picture it has, saving the e-paper refresh and its battery cost.
+- **A KEY event entity for the frame's button.** Firmware that reports a
+  long press of the KEY button posts `key_long_press` to the notify
+  endpoint; the new `event.<frame>_key` entity (device class button, event
+  type `long_press`) fires, and automations can trigger on it. Only a notice
+  from the frame's own address counts, and it doesn't change whether the
+  frame shows as online or asleep. The entity stays available while the
+  frame sleeps.
 
 ## v2.15.0
 
